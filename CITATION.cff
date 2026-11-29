@@ -1,16 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Aigent: a design skill for Claude Code, Cursor and Codex with browser QA"
+title: "Aigent Design System"
 abstract: >-
-  Aigent is an open-source design skill for coding agents (Claude Code, Cursor
-  and Codex). It makes the agent lock a visual direction before a large page is
-  built, flags common generated-design smells in the source with the Taste
-  linter, measures the rendered page in Chromium with Resolve (responsive,
-  focus, contrast, clipping, reduced motion and runtime checks), and prepares a
-  structured visual review at phone, tablet, laptop and desktop widths with
-  Vision. It also includes neutral design tokens with four themes, an Astro
-  site starter scaffolded with the create-site command, and a business-sites
-  skill adapted from Ultra Web Design. Aigent is in active beta.
+  Aigent is an open-source design skill for coding agents (Claude Code,
+  Cursor and Codex). It makes the agent lock a visual direction before
+  building a page, lints the source for generated-design smells (Taste),
+  measures the rendered page in Chromium (Resolve), and prepares a
+  structured visual review (Vision). It also ships design tokens, an
+  Astro site starter and a business-sites skill.
 type: software
 authors:
   - family-names: Gwyn
@@ -19,19 +16,16 @@ authors:
     affiliation: "The AIgent"
 version: 1.4.0
 date-released: 2026-11-14
-license: MIT
+license:
+  - MIT
+  - Apache-2.0
 repository-code: "https://github.com/wrg32786/aigent-design-system"
-url: "https://github.com/wrg32786/aigent-design-system"
 keywords:
   - claude-code
-  - claude-code-skills
-  - agent-skills
   - cursor
   - codex
+  - agent-skills
   - design skill
-  - AI web design
-  - frontend design
-  - design review
   - browser QA
   - design tokens
   - Astro starter
@@ -41,7 +35,6 @@ references:
     authors:
       - family-names: Gwyn
         given-names: Will
-        alias: wrg32786
     repository-code: "https://github.com/wrg32786/Ultra-web-design"
     license: Apache-2.0
     notes: "Frozen predecessor. The aigent-business-sites skill in this repository is adapted from it."
