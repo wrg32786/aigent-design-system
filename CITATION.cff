@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Aigent Design System"
+abstract: >-
+  Aigent is an open-source design skill for coding agents (Claude Code,
+  Cursor and Codex). It makes the agent lock a visual direction before
+  building a page, lints the source for generated-design smells (Taste),
+  measures the rendered page in Chromium (Resolve), and prepares a
+  structured visual review (Vision). It also ships design tokens, an
+  Astro site starter and a business-sites skill.
+type: software
+authors:
+  - family-names: Gwyn
+    given-names: Will
+    alias: wrg32786
+    affiliation: "The AIgent"
+version: 1.4.0
+date-released: 2026-11-14
+license:
+  - MIT
+  - Apache-2.0
+repository-code: "https://github.com/wrg32786/aigent-design-system"
+keywords:
+  - claude-code
+  - cursor
+  - codex
+  - agent-skills
+  - design skill
+  - browser QA
+  - design tokens
+  - Astro starter
+references:
+  - type: software
+    title: "Ultra Web Design"
+    authors:
+      - family-names: Gwyn
+        given-names: Will
+    repository-code: "https://github.com/wrg32786/Ultra-web-design"
+    license: Apache-2.0
+    notes: "Frozen predecessor. The aigent-business-sites skill in this repository is adapted from it."
