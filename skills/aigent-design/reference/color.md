@@ -11,6 +11,8 @@ Color is a spatial and semantic system, not a collection of accents.
 
 Choose light or dark from the real use scene: who uses this, where, and under what ambient light.
 
+A first screen with no photograph leans on its ground. Restrained neutrals around a single type column give the eye nothing to land on, and beside a saturated template page at phone width they read as unfinished. Commit a field colour taken from the trade's own material (the water, the paint, the stone), keep the signal colour for the action, and never borrow a framework palette.
+
 ## Define roles
 
 - page ground

@@ -81,6 +81,37 @@ Common checkers measure section height, not crossings. Run this in the browser c
 
 Add your own block selectors if the page uses others. The smallest non-negative `top` should equal the section's top padding, and `screens` should be a whole number.
 
+## A first screen with a wide subject
+
+A long, low subject (a hull, a train, a bench, a skyline) and a headline share the first screen badly unless the screen is planned around the subject.
+
+- Build three rows: the headline group (`auto`), the subject, and a strip of real facts the subject stands on (address, hours, phone). On landscape screens the subject's row takes the leftover height (`minmax(0, 1fr)`) and the drawing anchors to the bottom of its box (`preserveAspectRatio="xMaxYMax meet"`), so the screen fills without stretching anything.
+- On phones and tablets show the subject whole, edge to edge, sized from the window width (`height: calc(100cqw * <view box height> / <view box width>)`, with the hero as the size container), and let the strip take the leftover. Make the strip a grid that fills its row, with its facts centred (`align-content: center`), so the slack splits above and below the facts instead of lying in one band.
+- Tighten the view box to the subject's own extent, so the subject stays as large as it can at phone width. Never keep its height and run it off an edge: a cut through the end of an object (a stern, a rudder, a wheel) reads as a cropping mistake, not a choice. Crop only where the cut reads as intended (a horizon, a frame edge), and measure the parts that must stay in, such as the rudder's box against the screen's edges.
+- Check where the bottom of the screen falls. A line of text cut in half there looks broken in every screenshot. Put a fact that fits on one line first in the strip, test the common short screens (320 x 568, 360 x 640, 768 x 900), and report any size that still cuts a line.
+- Measure the dead band instead of judging it. The run below returns the tallest stretch of the first screen with no text, control or drawn shape in it. Keep it at 80px or under, at 390 x 844, 320 x 568 and 1440 x 900 at least. Shapes inside a clip path report their unclipped box, so measure the outline instead of the clipped fills.
+
+```js
+(() => {
+  const vh = innerHeight, spans = [];
+  const add = (r) => { if (r.height && r.bottom > 0 && r.top < vh) spans.push([Math.max(0, r.top), Math.min(vh, r.bottom)]); };
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    if (!n.textContent.trim() || n.parentElement.closest("svg, style, script")) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const q of r.getClientRects()) add(q);
+  }
+  for (const el of document.querySelectorAll("a, button, input, textarea, select, img, video, canvas, svg :is(path, rect, circle, ellipse, polygon)")) {
+    if (!el.closest("defs, clipPath, [clip-path]")) add(el.getBoundingClientRect());
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let at = 0, gap = 0, from = 0;
+  for (const [a, b] of spans) { if (a - at > gap) { gap = a - at; from = at; } at = Math.max(at, b); }
+  if (vh - at > gap) { gap = vh - at; from = at; }
+  return { band: Math.round(gap), from: Math.round(from) };
+})();
+```
+
 ## Overrides and edges
 
 - A phone override uses the same selector as the rule it overrides. A more specific base rule wins without a warning: one item kept `grid-column: 1 / span 6` on phones, the grid grew five implicit columns of zero width, and their gaps took 120px of a 324px row. After an override, read the computed `grid-template-columns` at phone width.

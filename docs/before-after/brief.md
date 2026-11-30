@@ -18,9 +18,9 @@ A landing page for a working fiberglass and gelcoat repair yard at Point Hudson 
 
 ## Direction (Aigent)
 
-- Variance: a little unconventional. A yard ledger, not a marina lifestyle brand.
-- Motion: static.
-- Density: information-dense.
-- Theme: paper. Rust accent, teal secondary, condensed display type, mono labels.
-- Signature: horizontal rules, job-ticket labels, a left-weighted hero. No three-card grid.
-- Do not invent testimonials, ratings, prices, or customer counts.
+- Variance: unconventional for the trade. A haul-out sheet: the first screen is the boat out of the water on yard stands. Not a marina lifestyle brand, not a software landing page.
+- Motion: static. Hover, press and focus states only.
+- Density: medium. The first screen carries the name, the headline, one sentence, the haul-out request, the drawn hull, and the yard's address, hours and phone.
+- Theme: custom, drenched. Harbour teal field, white topsides, antifouling red for the action and one band, timber and steel in the drawings. Archivo opened wide for display over Public Sans. No mono labels.
+- Signature: a sloop hauled out on stands, drawn in SVG in the yard's own paint, standing on a strip of yard facts. A cut through the hull wall shows which layer each kind of work touches.
+- Do not invent testimonials, ratings, prices, or customer counts. No photographs or generated images: every picture is drawn for the page.

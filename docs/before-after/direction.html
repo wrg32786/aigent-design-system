@@ -6,52 +6,70 @@
   <title>Approved direction - Saltglass Marine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Martian+Mono:wght@450;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800&family=Martian+Mono:wght@450&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../tokens/system.css">
   <style>
+    :root {
+      --sg-sea: #0f4448;
+      --sg-foam: #f2ede1;
+      --sg-red: #a8381f;
+      --sg-timber: #b58a52;
+      --sg-ink: #132629;
+    }
+    [data-theme="paper"] { --ds-font-display: "Archivo", "Arial Narrow", sans-serif; }
     body { margin: 0; }
     .wrap { width: min(52rem, calc(100% - 2 * var(--ds-space-4))); margin: 0 auto; padding-block: var(--ds-space-6); }
-    h1 { font: 700 clamp(2.2rem, 5vw, 3.4rem)/0.95 var(--ds-font-display); margin: var(--ds-space-2) 0 var(--ds-space-5); letter-spacing: -0.03em; }
-    h2 { font: 600 var(--ds-size-xs)/1.2 var(--ds-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-color-accent); margin: 0 0 var(--ds-space-2); }
+    .file { margin: 0; color: var(--ds-color-muted); font: 450 var(--ds-size-sm)/1.4 var(--ds-font-mono); }
+    h1 { font: 800 clamp(2.2rem, 5vw, 3.2rem)/0.95 var(--ds-font-display); font-stretch: 112%; margin: var(--ds-space-2) 0 var(--ds-space-5); letter-spacing: -0.02em; text-wrap: balance; }
+    h2 { font: 600 var(--ds-size-sm)/1.2 var(--ds-font-body); color: var(--ds-color-accent); margin: 0 0 var(--ds-space-2); }
     .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-3); margin-bottom: var(--ds-space-5); }
     .dial { padding: var(--ds-space-3); background: var(--ds-color-surface); border: 1px solid var(--ds-color-rule); }
-    .dial strong { display: block; font: 700 1.15rem/1.2 var(--ds-font-display); margin-bottom: 0.35rem; }
+    .dial strong { display: block; font: 800 1.15rem/1.2 var(--ds-font-display); font-stretch: 112%; margin-bottom: 0.35rem; }
     .dial p { margin: 0; color: var(--ds-color-muted); font-size: var(--ds-size-sm); }
     .track { height: 2px; background: var(--ds-color-rule); margin: 0.7rem 0; position: relative; }
     .track i { position: absolute; top: -4px; width: 10px; height: 10px; background: var(--ds-color-accent); border-radius: 50%; }
     .notes { margin: 0; }
+    .notes .ds-rule-row strong { font: 600 0.95rem/1.5 var(--ds-font-body); letter-spacing: 0; text-transform: none; color: var(--ds-color-text); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.6rem; }
+    .notes .chip { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--ds-size-sm); color: var(--ds-color-muted); }
+    .notes .chip::before { content: ""; width: 1.1rem; height: 1.1rem; border: 1px solid var(--ds-color-rule-strong); background: var(--chip); }
+    .c-sea { --chip: var(--sg-sea); }
+    .c-foam { --chip: var(--sg-foam); }
+    .c-red { --chip: var(--sg-red); }
+    .c-timber { --chip: var(--sg-timber); }
     @media (max-width: 700px) { .controls { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="ds-shell">
   <main class="wrap">
-    <p class="ds-eyebrow">.aigent/design-direction.md</p>
+    <p class="file">.aigent/design-direction.md</p>
     <h1>Approved direction for Saltglass Marine</h1>
     <div class="controls">
       <div class="dial">
         <h2>Variance</h2>
-        <div class="track"><i style="left: 62%"></i></div>
-        <strong>A yard ledger</strong>
-        <p>A little unconventional. Not a marina lifestyle brand, not a software landing page.</p>
+        <div class="track"><i style="left: 70%"></i></div>
+        <strong>A haul-out sheet</strong>
+        <p>Unconventional for the trade. The first screen is the boat out of the water, not a marina lifestyle brand.</p>
       </div>
       <div class="dial">
         <h2>Motion</h2>
         <div class="track"><i style="left: 8%"></i></div>
         <strong>Static</strong>
-        <p>No scroll choreography. The type, rules, and ticket carry the page.</p>
+        <p>No scroll choreography. Hover, press and focus states only.</p>
       </div>
       <div class="dial">
         <h2>Density</h2>
-        <div class="track"><i style="left: 78%"></i></div>
-        <strong>Information-dense</strong>
-        <p>Hours, berth, method, and the haul-out form stay on the first long scroll.</p>
+        <div class="track"><i style="left: 50%"></i></div>
+        <strong>Medium</strong>
+        <p>The first screen holds the headline, the haul-out request, the drawn hull, and the yard's address, hours and phone.</p>
       </div>
     </div>
     <ul class="ds-rule-list notes">
-      <li class="ds-rule-row"><strong>Theme</strong><span>paper. Rust accent, teal secondary, cream ground.</span></li>
-      <li class="ds-rule-row"><strong>Type</strong><span>Archivo Narrow for display, Public Sans for body, Martian Mono for tickets and labels.</span></li>
-      <li class="ds-rule-row"><strong>Signature</strong><span>Horizontal rules, a left-weighted hero, one yard ticket. No three-card grid.</span></li>
-      <li class="ds-rule-row"><strong>Copy</strong><span>Only supplied facts. No testimonials, ratings, prices, or customer counts.</span></li>
+      <li class="ds-rule-row"><strong>Theme</strong><span>Custom, drenched. Harbour teal field, antifouling red for the action and one band, timber and steel in the drawings.
+        <span class="chips"><span class="chip c-sea">Harbour teal</span><span class="chip c-foam">Topsides</span><span class="chip c-red">Antifouling red</span><span class="chip c-timber">Keel blocks</span></span></span></li>
+      <li class="ds-rule-row"><strong>Type</strong><span>Archivo opened wide for display, Public Sans for body and labels. No mono on the page.</span></li>
+      <li class="ds-rule-row"><strong>Signature</strong><span>A sloop hauled out on yard stands, drawn in SVG in the yard's own paint, standing on a strip of yard facts.</span></li>
+      <li class="ds-rule-row"><strong>Copy</strong><span>Only supplied facts. No testimonials, ratings, prices, or customer counts. No photographs or generated images.</span></li>
     </ul>
   </main>
 </body>
