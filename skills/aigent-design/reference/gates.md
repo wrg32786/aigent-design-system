@@ -96,7 +96,7 @@ Chrome and copy:
 - decoration text: scroll cues, `01 / 06` counters, version pills in the hero, rotated vertical text
 - the echo: one fact printed in four or more sections, or a section's last line restating its heading
 - more than five empty media slots on a page; set the set in type instead
-- a drawn illustration or an empty coloured box where a photograph or the real product should be
+- a drawn illustration or an empty coloured box where a photograph or the real product should be (a brief that rules out photographs earns a drawn subject of the real object; see `media.md`, A drawn subject when photographs are ruled out)
 - a built mock of a product that already exists; capture the real screens instead
 
 Motion:

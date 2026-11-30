@@ -14,7 +14,7 @@ Design direction and browser QA for Claude Code, Cursor, and Codex. You and your
 
 Same fictional brief, two pages. On the left, a typical unguided-agent landing page: purple gradient, Inter, emoji cards, invented social proof. On the right, the same brief after Aigent picks a direction and Taste comes back clean.
 
-![Desktop above the fold: stock AI purple gradient hero on the left, Aigent paper-theme yard page on the right](docs/before-after/compare-desktop-fold.webp)
+![Desktop above the fold: stock AI purple gradient hero on the left; on the right, the Aigent yard page, a drawn sailboat hauled out on yard stands over a dark teal ground, with the yard's address, hours and phone below it](docs/before-after/compare-desktop-fold.webp)
 
 ![Phone above the fold: the same two pages at 390px](docs/before-after/compare-mobile-fold.webp)
 

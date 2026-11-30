@@ -61,6 +61,8 @@ Free stand-ins for commercial styles:
 
 [Fonttrio](https://www.fonttrio.xyz/) lists curated heading, body, and mono trios with an install command. Use it the way you use `type-systems.json`, as a catalog to choose from.
 
+A variable face's width axis is a layout control. Request the axis in the font URL (for example `Archivo:wdth,wght@100..125,800`) and set `font-stretch` per breakpoint: open the face wide on landscape screens, where a wide, heavy headline fills its measure in two lines, and bring it back to its normal width on phones, where the same words need three lines and no word may break. Count the words as well as the width: a twelve-word headline held to a 12ch measure sets about six lines on a phone in a normal-width face.
+
 A type pass resets the scale, tracking, and line height for the new faces. If you swap family names inside the old scale, a wide face overflows its measure and a condensed one sits loose in leading set for a different face. Re-measure everything else the old metrics were tuned for: line masks (one cut 2 to 3.4px off the descenders), figures (oldstyle ones dropped price digits below the baseline, so set `font-variant-numeric: lining-nums`), any `line-height: normal`, and every label in a fixed box. Request every weight and style the page renders, in the script loader and in a `<noscript>` link, then check each element's rendered face for fallbacks and synthetic bold or italic (`font-synthesis: none` stops the faking).
 
 ## Apply

@@ -60,6 +60,20 @@ When the client has no photographs yet, stand-ins hold the slots until theirs ar
 - **True to the copy.** Each photograph shows what its line of copy says. A line about a night repair under floodlights does not get a daylight harbour.
 - **Renamed on replace.** When a photograph is swapped, the new file gets a new name. Sites often serve asset paths with a long immutable cache (`Cache-Control: max-age=31536000, immutable`), so a file replaced under the same name keeps showing the old image to returning visitors for up to a year. Scripts and styles under the same cache rule need a new URL too: one script changed in place left returning visitors running the old code with no error, and a query string works only if it changes on every edit.
 
+## A drawn subject when photographs are ruled out
+
+Some briefs rule out photographs, stand-ins and generated media (a demo brief, a client who forbids stand-ins). Then the trade's own object, drawn in inline SVG, carries the first screen instead of type alone. A drawing earns its place when:
+
+- **It shows the real job in its working state.** Draw the object as the trade sees it at work: a boat hauled out on stands for a repair yard, a bike in a workstand for a mechanic, not the product in an advert pose.
+- **Its palette is the trade's material.** Take the colours from what the object is made and painted with. Every fill and stroke is a class that reads a token (`.d-hull { fill: var(--hull) }`), so linters see the colours and a theme change reaches the drawing.
+- **Every part shows on its ground.** A layer, band or key swatch filled with the colour of the ground behind it reads as an empty box. Give each one a fill that differs from what it sits on.
+- **It has planes, even when nothing moves.** A far layer in a darker tone, the subject, and a near layer in front that overlaps the subject. Occlusion and tone give the depth.
+- **Work is shown in the trade's own marks.** A dashed rectangle meant as a work area reads as an empty image slot. Draw what a tradesperson would see (masking tape round a sanded patch, a chalk line along a seam), and keep each mark on the part it belongs to: a mark that runs past its part reads as a drawing error.
+- **It stands on something.** Its bottom edge is a ground line, ideally the top of a strip of real facts (`layout.md`, A first screen with a wide subject).
+- **It is one image to assistive tech.** One `role="img"` with a `<title>` that says what it shows; the parts inside need no names.
+
+`gates.md` lists a drawn illustration where a photograph should be as a Reflex tell. A brief that rules out photographs is the waiver: name that rule as the evidence.
+
 ## Films and live 3D in the page
 
 Rules from review rounds on pages that loop films and run live scenes.
