@@ -63,6 +63,16 @@ Free stand-ins for commercial styles:
 
 A variable face's width axis is a layout control. Request the axis in the font URL (for example `Archivo:wdth,wght@100..125,800`) and set `font-stretch` per breakpoint: open the face wide on landscape screens, where a wide, heavy headline fills its measure in two lines, and bring it back to its normal width on phones, where the same words need three lines and no word may break. Count the words as well as the width: a twelve-word headline held to a 12ch measure sets about six lines on a phone in a normal-width face.
 
+### A font pairs file in the project
+
+The AIgent font pairings page gives its members one file, `aigent-font-pairs.json`. When that file is in the project folder and the user names a pair ("use font pairing 27"):
+
+- Read the file and take the entry in `pairs` with that `number`. Never ask the user to copy font names from a web page.
+- Set headings and display lines in `headline.font` and everything else in `body.font`. Load each one by its `load_as` family.
+- Where `stand_in` is true, `load_as` is a close free stand-in for a font that is not free. Build with the stand-in. Before publishing, tell the user which font it stands in for and what `licence_tag` says. Load the named font itself only when the user says they hold its license.
+- If the file is not in the project, say so and ask for it, or choose a pairing by the rule above. Never guess what a numbered pair holds.
+- A pair from the file still gets the type pass below.
+
 A type pass resets the scale, tracking, and line height for the new faces. If you swap family names inside the old scale, a wide face overflows its measure and a condensed one sits loose in leading set for a different face. Re-measure everything else the old metrics were tuned for: line masks (one cut 2 to 3.4px off the descenders), figures (oldstyle ones dropped price digits below the baseline, so set `font-variant-numeric: lining-nums`), any `line-height: normal`, and every label in a fixed box. Request every weight and style the page renders, in the script loader and in a `<noscript>` link, then check each element's rendered face for fallbacks and synthetic bold or italic (`font-synthesis: none` stops the faking).
 
 ## Apply
