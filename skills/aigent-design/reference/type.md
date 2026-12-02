@@ -68,8 +68,9 @@ A variable face's width axis is a layout control. Request the axis in the font U
 The AIgent font pairings page gives its members one file, `aigent-font-pairs.json`. When that file is in the project folder and the user names a pair ("use font pairing 27"):
 
 - Read the file and take the entry in `pairs` with that `number`. Never ask the user to copy font names from a web page.
-- Set headings and display lines in `headline.font` and everything else in `body.font`. Load each one by its `load_as` family.
-- Where `stand_in` is true, `load_as` is a close free stand-in for a font that is not free. Build with the stand-in. Before publishing, tell the user which font it stands in for and what `licence_tag` says. Load the named font itself only when the user says they hold its license.
+- Set headings and display lines in the `headline` font and everything else in the `body` font. For each one, the family to load and to set is `load_as`.
+- `font` is the name the pair is known by. It is not always a family you can load ("Alfa Slab" loads as "Alfa Slab One"). Where it ends in a weight or a style ("Inter Black", "Poppins Light", "Instrument Serif Italic"), set that weight or style on the `load_as` family.
+- Where `stand_in` is true, `load_as` is a close free stand-in for `font`, which is not free. Build with the stand-in. Before publishing, tell the user which font it stands in for and what `licence_tag` says. Load `font` itself only when the user says they hold its license.
 - If the file is not in the project, say so and ask for it, or choose a pairing by the rule above. Never guess what a numbered pair holds.
 - A pair from the file still gets the type pass below.
 
