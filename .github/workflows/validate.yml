@@ -26,6 +26,7 @@ jobs:
       - run: npm run check
       - run: npm run install:check
       - run: npm run taste:check
+      - run: npm run styles:check
       - run: npm run registry
       - run: npm run intelligence
       - run: npm run inspiration

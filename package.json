@@ -18,6 +18,7 @@
     "audit": "node scripts/design-audit.mjs",
     "taste": "node scripts/design-audit.mjs --taste-only",
     "taste:check": "node scripts/check-taste.mjs",
+    "styles:check": "node scripts/check-styles.mjs",
     "install:check": "node scripts/check-install.mjs",
     "assets": "node scripts/check-assets.mjs",
     "catalogs": "node scripts/check-catalogs.mjs",

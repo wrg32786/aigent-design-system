@@ -96,6 +96,7 @@ Use the relevant file in `reference/` plus `reference/craft-floor.md` for substa
 - `motion.md` — motion and continuity
 - `scroll.md` — scroll stories: feeling curve, page grammars, devices, layered heroes, scroll QA
 - `copy.md` — page copy: fact sheet, voice card, device budget, banned slop
+- `styles.md` — the 20 named styles (`styles.json`), looked up by name
 - `media.md` — image, video, 3D, and production choice
 - `interface.md` — product UI
 - `deck.md` — presentations and guided decks
