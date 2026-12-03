@@ -23,6 +23,8 @@ Browser-backed commands (Taste, Resolve, Vision) need Node and Chromium (`setup-
 - [aigent-design](https://github.com/wrg32786/aigent-design-system/blob/master/skills/aigent-design/SKILL.md): authority order, operating model, Variance / Motion / Density, completion bar
 - [skills/README.md](https://github.com/wrg32786/aigent-design-system/blob/master/skills/README.md): specialist skills (inspiration, quality, creative production)
 - [tokens/system.css](https://github.com/wrg32786/aigent-design-system/blob/master/tokens/system.css): neutral tokens and primitives you can change
+- [tokens/tokens.json](https://github.com/wrg32786/aigent-design-system/blob/master/tokens/tokens.json): the same tokens as data, with groups and themes
+- [Agent usage guide](https://github.com/wrg32786/aigent-design-system/blob/master/docs/agent-usage.md): how an agent should use and theme the tokens
 - [PRODUCT.md](https://github.com/wrg32786/aigent-design-system/blob/master/PRODUCT.md) and [DESIGN.md](https://github.com/wrg32786/aigent-design-system/blob/master/DESIGN.md): what the system is for
 
 ## Workflow
