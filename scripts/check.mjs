@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 import "./check-no-ide.mjs";
 import "./check-install.mjs";
 import "./check-starter.mjs";
@@ -12,6 +13,8 @@ import { checkIntelligence } from "./check-intelligence.mjs";
 import { checkRegistry, readRegistry } from "./check-registry.mjs";
 import { checkEvals } from "./check-evals.mjs";
 import { VISUAL_DIMENSIONS } from "../vision/lib/common.mjs";
+
+execFileSync(process.execPath, [fileURLToPath(new URL("./build-tokens.mjs", import.meta.url)), "--check"], { stdio: "inherit" });
 
 const file = (relativePath) => path.join(process.cwd(), relativePath);
 const required = [

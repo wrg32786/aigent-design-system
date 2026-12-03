@@ -27,6 +27,8 @@
     "eval": "node scripts/check-evals.mjs",
     "score": "node scripts/score-design.mjs",
     "check": "node scripts/check.mjs",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
     "smoke": "node scripts/smoke.mjs",
     "inspiration:smoke": "node scripts/inspiration-smoke.mjs",
     "capture": "node scripts/capture.mjs",
