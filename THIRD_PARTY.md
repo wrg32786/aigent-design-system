@@ -74,6 +74,8 @@ The material was condensed and rewritten for Aigent. No engine code, scripts, th
 
 The official [GSAP agent skills](https://github.com/greensock/gsap-skills) and [Remotion agent skills](https://github.com/remotion-dev/skills) are linked as optional installs. They are not copied into this repository or the starter.
 
-- **Astryx** ([meta/astryx](https://github.com/meta/astryx), MIT): inspiration only for the machine-readable token manifest and the agent usage guide. No code or docs were copied.
-
 Recheck the GSAP and Remotion terms before distribution; both can change.
+
+## Astryx
+
+[meta/astryx](https://github.com/meta/astryx) (MIT): inspiration only for the machine-readable token manifest and the agent usage guide. No code or docs were copied.

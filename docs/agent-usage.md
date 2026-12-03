@@ -6,7 +6,7 @@ The tokens live in `tokens/system.css`. The same list is in `tokens/tokens.json`
 
 1. Use `var(--ds-*)` for color, spacing, radius, type size and fonts. Don't hardcode values.
 2. To theme a project, override custom properties on `:root` or set `data-theme` on the root element. Don't edit component CSS.
-3. To recolor, change the `-rgb` channel tokens (`--ds-accent-rgb`, `--ds-bg-rgb` and so on). The `--ds-color-*` tokens are built from them, so one change flows everywhere.
+3. To recolor, change the `-rgb` channel tokens (`--ds-accent-rgb`, `--ds-bg-rgb` and so on). The `--ds-color-*` tokens are built from them, so one change flows everywhere. The exception is `--ds-color-accent-ink` (text on solid accent buttons): it is a fixed value, so set it too when you change the accent.
 4. If a token you need is missing, add it to `system.css` first, regenerate the manifest, then use it.
 5. Respect `prefers-reduced-motion`. `system.css` already shortens animations and shows `data-reveal` content, so don't fight it.
 

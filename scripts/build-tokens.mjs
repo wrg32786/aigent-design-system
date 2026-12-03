@@ -36,7 +36,7 @@ export function build(css = fs.readFileSync(cssFile, "utf8")) {
     rules: [
       "Use var(--ds-*) tokens. Do not hardcode colors, radii, spacing or fonts.",
       "To theme, override custom properties (or set data-theme). Do not edit component CSS.",
-      "Change the -rgb channel tokens to recolor; the color tokens are built from them.",
+      "Change the -rgb channel tokens to recolor; the color tokens are built from them. Set --ds-color-accent-ink too, so text on solid accent stays readable.",
       "Honor prefers-reduced-motion. system.css already collapses durations and shows data-reveal content."
     ],
     tokens,
@@ -46,7 +46,7 @@ export function build(css = fs.readFileSync(cssFile, "utf8")) {
 
 const text = JSON.stringify(build(), null, 2) + "\n";
 if (process.argv.includes("--check")) {
-  const current = fs.existsSync(outFile) ? fs.readFileSync(outFile, "utf8") : "";
+  const current = fs.existsSync(outFile) ? fs.readFileSync(outFile, "utf8").replace(/\r\n/g, "\n") : "";
   if (current !== text) {
     console.error("tokens/tokens.json is stale. Run: npm run tokens");
     process.exit(1);
