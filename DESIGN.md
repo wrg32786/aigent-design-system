@@ -9,15 +9,15 @@ description: >-
   Colors, font families, sizes, radii and spacing are generated from tokens/system.css; weights, line heights and
   component sizes are written by hand in scripts/build-design-md.mjs. Use the CSS variables (var(--ds-*)) in code.
 colors:
-  primary: "#dc6948"
-  on-primary: "#160b08"
-  secondary: "#6fa697"
   canvas: "#0d0e0d"
   surface: "#1b1c19"
   surface-raised: "#272823"
   text: "#f0ede3"
   text-muted: "#b0afa7"
   text-soft: "#7a7974"
+  primary: "#dc6948"
+  on-primary: "#160b08"
+  secondary: "#6fa697"
   rule: "#f0ede329"
   rule-strong: "#f0ede34d"
   rule-accent: "#dc694880"
@@ -38,6 +38,12 @@ typography:
     fontFamily: "Public Sans"
     fontSize: 16px
     fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0em
+  body-medium:
+    fontFamily: "Public Sans"
+    fontSize: 16px
+    fontWeight: 560
     lineHeight: 1.6
     letterSpacing: 0em
   body-sm:
@@ -122,7 +128,7 @@ components:
   rule-row:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.text-muted}"
-    typography: "{typography.body}"
+    typography: "{typography.body-medium}"
     padding: "22px 0"
 ---
 
@@ -130,7 +136,7 @@ components:
 
 This file is the visual contract for the Aigent design system, written for coding agents. The block at the top is machine-readable (typed tokens). Colors, font families, sizes, radii and spacing are generated from `tokens/system.css`; weights, line heights and component sizes are written by hand in `scripts/build-design-md.mjs`, so a change to those in the CSS needs a matching edit there. The sections below say how to use them. Product truth lives in `PRODUCT.md`. If your project already has its own `DESIGN.md`, brand docs or rendered visual authority, that wins over this file; this one never replaces it.
 
-To build a page from this file: read the tokens, write CSS that uses `var(--ds-*)` instead of the hex values, and pick the theme with `data-theme` on the root element. Hex values below exist so you can reason about contrast and look. Do not paste them into code. Load the tokens and fonts first: link `tokens/system.css` and the font files the way `index.html` does, or no `var(--ds-*)` will resolve.
+To build a page from this file: read the tokens, write CSS that uses `var(--ds-*)` instead of the hex values, and pick the theme with `data-theme` on the root element. Hex values below exist so you can reason about contrast and look. Do not paste them into code. Load the tokens and fonts first: put `class="ds-shell"` on `<body>` (that sets the page font and text color), link `tokens/system.css`, and load the font stylesheet the way `templates/modular-scroll-starter/index.html` does, including the 700 weight of Public Sans that buttons use. The root `index.html` is a shorter demo and does not load that weight. Without those, no `var(--ds-*)` will resolve.
 
 ## Overview
 
@@ -142,10 +148,10 @@ Pick the surface mode before styling: Persuade (visitor decides), Operate (visit
 
 ## Colors
 
-Colors are roles, not brand names. Six channel tokens drive everything (`--ds-bg-rgb`, `--ds-surface-rgb`, `--ds-surface-2-rgb`, `--ds-text-rgb`, `--ds-accent-rgb`, plus `--ds-accent-2-rgb`). To recolor a project, change the channels, then set `--ds-color-accent-ink` so text on a solid accent stays readable.
+Colors are roles, not brand names. Six channel tokens drive everything (`--ds-bg-rgb`, `--ds-surface-rgb`, `--ds-surface-2-rgb`, `--ds-text-rgb`, `--ds-accent-rgb`, plus `--ds-accent-2-rgb`). Each is three numbers separated by spaces, such as `220 105 72`. To recolor a project, change the channels, then set `--ds-color-accent-ink` so text on a solid accent stays readable.
 
 - **canvas** is the page ground. Never flat `#000`; it is always slightly tinted.
-- **surface** and **surface-raised** are panels and elevated panels. They step up from the canvas in small increments.
+- **surface** is the panel color. **surface-raised** is a step up for stacked layers; a raised panel (`data-material="raised"`) keeps the normal surface color and adds a shadow, it does not fill with surface-raised.
 - **text** is the main reading color. **text-muted** (72% of text) is for secondary copy. **text-soft** (48%) is for disabled states and decoration only. On graphite it measures 4.43:1 against canvas, just under WCAG AA, so never use it for text a visitor must read.
 - **primary** is the single accent: calls to action, active state, focus rings, eyebrows. **on-primary** is the text color to put on a solid primary fill.
 - **secondary** is a counterpoint used sparingly as an editorial second voice. It never competes with primary on the same control.
@@ -174,8 +180,8 @@ The Aigent preset ties cyan (primary) to a green-black ground with amber as the 
 Three families, three jobs:
 
 - **Display** (`--ds-font-display`, Archivo Narrow with Arial Narrow fallback): a condensed grotesk for identity and scale. Used for the hero, chapter openers and large numbers.
-- **Body** (`--ds-font-body`, Public Sans): a readable workhorse for everything else.
-- **Mono** (`--ds-font-mono`, Martian Mono): status, measurements, labels, code and instrumentation only. Uppercase with 0.12em tracking (`label-mono`, used by `.ds-eyebrow`).
+- **Body** (`--ds-font-body`, Public Sans): a readable workhorse for everything else. `body-sm` is `--ds-size-sm`. `body-medium` (weight 560) is the rule-row text style.
+- **Mono** (`--ds-font-mono`, Martian Mono): status, measurements, labels, code and instrumentation only. Uppercase with 0.12em tracking (`label-mono`, which is `--ds-size-xs`, used by `.ds-eyebrow`).
 
 Rules an agent should follow:
 
@@ -204,7 +210,7 @@ Matte surfaces and crisp rules are the base. Depth comes from the surface step (
 
 ## Shapes
 
-Radius is small and consistent: `xs` 3px, `sm` 6px, `control` 7px (buttons), `md` 10px (panels), `lg` 16px, `full` for pills. Pills are compact controls (the theme picker) or an intentional brand action, not the default container. Do not mix several radii inside one component.
+Radius is small and consistent: `xs` 3px, `sm` 6px, `control` 7px (buttons), `md` 10px (panels), `lg` 16px, `full` (`--ds-radius-pill`) for pills. Pills are compact controls (the theme picker) or an intentional brand action, not the default container. Do not mix several radii inside one component.
 
 ## Motion
 
@@ -219,7 +225,7 @@ Motion acknowledges an action, explains a state or spatial change, directs atten
 
 Use the primitives in `tokens/system.css` before inventing anything. They are styled only from tokens.
 
-- **button** (`.ds-button`): 48px tall, 7px radius, transparent with a strong rule border. Hover lifts 2px and picks up the accent border and glow. `data-variant="solid"` fills with primary and `on-primary` text; on hover the fill becomes the text color and the label becomes canvas-colored. `data-variant="quiet"` is a muted text button. One solid button per view.
+- **button** (`.ds-button`): 48px tall, 7px radius, transparent with a strong rule border. Hover lifts 2px and picks up the accent border and glow. `data-variant="solid"` fills with primary and `on-primary` text; on hover the fill becomes the text color and the label becomes canvas-colored. `data-variant="quiet"` is a muted text button with a thin rule border. One solid button per view.
 - **panel** (`.ds-panel`): hairline border, 10px radius, surface at 90%, no padding of its own. `data-material="raised"` or `"glass"` change the material.
 - **eyebrow / status** (`.ds-eyebrow`, `.ds-status`): primary-colored mono label above a heading or beside a state.
 - **rule list** (`.ds-rule-list`, `.ds-rule-row`): label and text on one hairline row. Collapses to one column under 720px. Prefer it to a grid of cards for specs and rules.
@@ -274,7 +280,7 @@ Quick reference, generated from the tokens. Use the CSS variable in code; the va
 |---|---|---|---|
 | canvas | `var(--ds-color-bg)` | `#0d0e0d` | page ground |
 | surface | `var(--ds-color-surface)` | `#1b1c19` | panels |
-| surface-raised | `var(--ds-color-surface-2)` | `#272823` | elevated panels, raised steps |
+| surface-raised | `var(--ds-color-surface-2)` | `#272823` | a step up for stacked layers (raised panels keep the normal surface color and add a shadow) |
 | text | `var(--ds-color-text)` | `#f0ede3` | main reading text |
 | text-muted | `var(--ds-color-muted)` | `#b0afa7` | secondary copy |
 | text-soft | `var(--ds-color-soft)` | `#7a7974` | disabled and decoration only |
@@ -290,7 +296,7 @@ Ready-to-use prompts. Paste one, then add the page or component you want.
 
 - "Build this with the Aigent design system. Read DESIGN.md first. Use only `var(--ds-*)` tokens and the `.ds-*` primitives from `tokens/system.css`, set `data-theme` on the root, and keep one solid primary button per view."
 - "Restyle this page to the paper theme. Change only `data-theme`; do not edit component CSS. Check that body text stays readable and that on-primary text sits on primary buttons."
-- "Make a new theme called `<name>` from this brand color `<rgb>`. Override the six `-rgb` channel tokens and `--ds-color-accent-ink` in a `[data-theme]` block, add it to `tokens/system.css`, then run `npm run tokens` and `npm run design-md`."
+- "Make a new theme called `<name>` from this brand color `<rgb>`. Override the six `-rgb` channel tokens (three numbers separated by spaces, such as `220 105 72`) and `--ds-color-accent-ink` in a `[data-theme]` block, add it to `tokens/system.css`, then run `npm run tokens` and `npm run design-md`."
 - "Review this page against DESIGN.md. List every hardcoded color, radius, space or font, every extra accent, and every border plus shadow on one surface, then fix them with tokens."
 
 ## Direction and process
