@@ -4,7 +4,7 @@ The tokens live in `tokens/system.css`. The same list is in `tokens/tokens.json`
 
 ## Start with DESIGN.md
 
-`DESIGN.md` at the repo root is the visual contract in the open DESIGN.md format: typed tokens in YAML front matter (colors, typography, rounded, spacing, components), a table of every theme, and prose on when and how to use them. It is generated from `tokens/system.css`, so it cannot drift. Read it first, then write code against the `var(--ds-*)` variables, not the hex values. After you change `system.css`, run `npm run tokens` then `npm run design-md`. Check the file with `npx @google/design.md lint DESIGN.md`, or export it with `npx @google/design.md export --format css-tailwind DESIGN.md`.
+`DESIGN.md` at the repo root is the visual contract in the open DESIGN.md format: typed tokens in YAML front matter (colors, typography, rounded, spacing, components), a table of every theme, and prose on when and how to use them. The colors, font families, sizes, radii and spacing in it are generated from `tokens/system.css` and checked by `npm run check`; weights, line heights and component sizes are hand-written in `scripts/build-design-md.mjs`. Read it first, then write code against the `var(--ds-*)` variables, not the hex values. After you change `system.css`, run `npm run tokens` then `npm run design-md`. Check the file with `npx @google/design.md lint DESIGN.md`, or export it with `npx @google/design.md export --format css-tailwind DESIGN.md`.
 
 ## Rules
 
@@ -29,7 +29,6 @@ Each entry in `tokens.json` has a `name`, a `value` and a `group` (color, color-
 
 ## Credit
 
-The DESIGN.md format comes from [google-labs-code/design.md](https://github.com/google-labs-code/design.md) and the collection in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT). Our generator and text are our own.
-
+The DESIGN.md format comes from [google-labs-code/design.md](https://github.com/google-labs-code/design.md) and the collection in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, with the format spec from google-labs-code/design.md under Apache-2.0). Our generator and text are our own.
 
 Putting a machine-readable manifest next to the human docs, and writing down short "how to use this" rules for agents, is a pattern we liked in [meta/astryx](https://github.com/meta/astryx) (MIT). We wrote our own generator and text. No Astryx code or docs were copied.

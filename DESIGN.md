@@ -6,7 +6,8 @@ description: >-
   (--ds-*-rgb), so one change recolors everything. Display type is a condensed grotesk, body is a
   readable workhorse sans, mono is only for status and instrumentation. Default theme is graphite
   (matte near-black with a coral accent); aigent, ember, cobalt and paper are named alternates.
-  Every value here is generated from tokens/system.css; use the CSS variables (var(--ds-*)) in code.
+  Colors, font families, sizes, radii and spacing are generated from tokens/system.css; weights, line heights and
+  component sizes are written by hand in scripts/build-design-md.mjs. Use the CSS variables (var(--ds-*)) in code.
 colors:
   primary: "#dc6948"
   on-primary: "#160b08"
@@ -22,37 +23,37 @@ colors:
   rule-accent: "#dc694880"
 typography:
   display:
-    fontFamily: "Archivo Narrow, Arial Narrow, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Archivo Narrow"
     fontSize: 121.6px
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: -0.02em
   lead:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans"
     fontSize: 21.12px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0em
   body:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: 0em
   body-sm:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans"
     fontSize: 13.76px
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0em
   button:
-    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans"
     fontSize: 15.04px
     fontWeight: 700
     lineHeight: 1
     letterSpacing: 0em
   label-mono:
-    fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    fontFamily: "Martian Mono"
     fontSize: 11.52px
     fontWeight: 650
     lineHeight: 1.35
@@ -94,18 +95,17 @@ components:
     typography: "{typography.button}"
     rounded: "{rounded.control}"
     height: "48px"
+    padding: "0 24px"
   panel:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
-    padding: "24px"
   panel-raised:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
-    padding: "24px"
   eyebrow:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.primary}"
@@ -123,14 +123,14 @@ components:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.text-muted}"
     typography: "{typography.body}"
-    padding: "22px"
+    padding: "22px 0"
 ---
 
 # Aigent Design System
 
-This file is the visual contract for the Aigent design system, written for coding agents. The block at the top is machine-readable (typed tokens, generated from `tokens/system.css`). The sections below say how to use them. Product truth lives in `PRODUCT.md`. If your project already has its own `DESIGN.md`, brand docs or rendered visual authority, that wins over this file; this one never replaces it.
+This file is the visual contract for the Aigent design system, written for coding agents. The block at the top is machine-readable (typed tokens). Colors, font families, sizes, radii and spacing are generated from `tokens/system.css`; weights, line heights and component sizes are written by hand in `scripts/build-design-md.mjs`, so a change to those in the CSS needs a matching edit there. The sections below say how to use them. Product truth lives in `PRODUCT.md`. If your project already has its own `DESIGN.md`, brand docs or rendered visual authority, that wins over this file; this one never replaces it.
 
-To build a page from this file: read the tokens, write CSS that uses `var(--ds-*)` instead of the hex values, and pick the theme with `data-theme` on the root element. Hex values below exist so you can reason about contrast and look. Do not paste them into code.
+To build a page from this file: read the tokens, write CSS that uses `var(--ds-*)` instead of the hex values, and pick the theme with `data-theme` on the root element. Hex values below exist so you can reason about contrast and look. Do not paste them into code. Load the tokens and fonts first: link `tokens/system.css` and the font files the way `index.html` does, or no `var(--ds-*)` will resolve.
 
 ## Overview
 
@@ -148,7 +148,7 @@ Colors are roles, not brand names. Six channel tokens drive everything (`--ds-bg
 - **surface** and **surface-raised** are panels and elevated panels. They step up from the canvas in small increments.
 - **text** is the main reading color. **text-muted** (72% of text) is for secondary copy. **text-soft** (48%) is for disabled states and decoration only. On graphite it measures 4.43:1 against canvas, just under WCAG AA, so never use it for text a visitor must read.
 - **primary** is the single accent: calls to action, active state, focus rings, eyebrows. **on-primary** is the text color to put on a solid primary fill.
-- **secondary** is a counterpoint used sparingly for warmth, caution or an editorial second voice. It never competes with primary on the same control.
+- **secondary** is a counterpoint used sparingly as an editorial second voice. It never competes with primary on the same control.
 - **rule**, **rule-strong** and **rule-accent** are hairlines (text at 16% and 30%, accent at 50%). Use rules and spacing before reaching for another box.
 
 Glow belongs to emitted light or active instrumentation. Do not use it as decoration.
@@ -187,7 +187,7 @@ Rules an agent should follow:
 
 ## Layout
 
-- Content width is `--ds-container` (1180px) with 44px side gutters on desktop, 32px under 720px (`.ds-container`).
+- Content width is `--ds-container` (1180px) and never wider than the window minus 44px in total, so each side keeps 22px of margin; under 720px it is the window minus 32px, 16px a side (`.ds-container`).
 - Spacing is a seven-step scale (`--ds-space-1` to `--ds-space-7`, 8px to 80px). The token names above map in order: xs, sm, md, lg, xl, xxl, section.
 - Use proximity and rules before containers. Reach for a card only when content is a set of bounded peers.
 - Negative space is structural. One focal point leads each chapter or work region.
@@ -204,7 +204,7 @@ Matte surfaces and crisp rules are the base. Depth comes from the surface step (
 
 ## Shapes
 
-Radius is small and consistent: `xs` 3px, `sm` 6px, `control` 7px (buttons, inputs), `md` 10px (panels), `lg` 16px, `full` for pills. Pills are compact controls (the theme picker) or an intentional brand action, not the default container. Do not mix several radii inside one component.
+Radius is small and consistent: `xs` 3px, `sm` 6px, `control` 7px (buttons), `md` 10px (panels), `lg` 16px, `full` for pills. Pills are compact controls (the theme picker) or an intentional brand action, not the default container. Do not mix several radii inside one component.
 
 ## Motion
 
@@ -219,8 +219,8 @@ Motion acknowledges an action, explains a state or spatial change, directs atten
 
 Use the primitives in `tokens/system.css` before inventing anything. They are styled only from tokens.
 
-- **button** (`.ds-button`): 48px tall, 7px radius, transparent with a strong rule border. Hover lifts 2px and picks up the accent border and glow. `data-variant="solid"` fills with primary and `on-primary` text; on hover it inverts to text on canvas. `data-variant="quiet"` is a muted text button. One solid button per view.
-- **panel** (`.ds-panel`): hairline border, 10px radius, surface at 90%. `data-material="raised"` or `"glass"` change the material.
+- **button** (`.ds-button`): 48px tall, 7px radius, transparent with a strong rule border. Hover lifts 2px and picks up the accent border and glow. `data-variant="solid"` fills with primary and `on-primary` text; on hover the fill becomes the text color and the label becomes canvas-colored. `data-variant="quiet"` is a muted text button. One solid button per view.
+- **panel** (`.ds-panel`): hairline border, 10px radius, surface at 90%, no padding of its own. `data-material="raised"` or `"glass"` change the material.
 - **eyebrow / status** (`.ds-eyebrow`, `.ds-status`): primary-colored mono label above a heading or beside a state.
 - **rule list** (`.ds-rule-list`, `.ds-rule-row`): label and text on one hairline row. Collapses to one column under 720px. Prefer it to a grid of cards for specs and rules.
 - **skip link** and **theme picker** (`.ds-skip-link`, `.ds-theme-picker`): include the skip link on every page. Focus uses a 3px primary outline with 4px offset.
@@ -237,21 +237,21 @@ Do
 - change `data-theme` or the channel tokens to theme; leave component CSS alone
 - put one primary action in each view
 - keep body text at `text` or `text-muted` on `canvas` or `surface` (both pass WCAG AA)
-- run `npm run resolve` and `npm run taste` before calling a page done, and look at the rendered result
+- run `npm run taste -- <page>` and `npm run resolve -- --url <url>` before calling a page done, and look at the rendered result
 
 Don't
 
 - hardcode hex values, pixel radii or font names from this file
 - use `text-soft` for reading text
 - use the Aigent preset as the default for an unrelated brand, or copy its copy, logos or section order
-- add a fourth surface tone, a second accent, or a gradient to make something feel premium
+- add a fourth surface tone, a third accent, or a gradient to make something feel premium
 - put a border and a shadow on the same surface
 - stack cards inside cards, or wrap everything in pills
 - animate on page load just to have motion
 
 ## Responsive behavior
 
-The system has one structural breakpoint at 720px: gutters tighten to 32px, buttons keep a 48px hit area, and rule rows collapse to a single column. Past that, layouts should change structure, not just shrink. Check 360px, 768px, 1280px and 200% text zoom. Touch targets stay at least 44px (the theme buttons are 44px, buttons are 48px).
+The system has one structural breakpoint at 720px: side margins tighten to 16px, buttons keep a 48px hit area, and rule rows collapse to a single column. Past that, layouts should change structure, not just shrink. Check 360px, 768px, 1280px and 200% text zoom. Touch targets stay at least 44px (the theme buttons are 44px, buttons are 48px).
 
 ## Iteration guide
 
@@ -264,6 +264,34 @@ The system has one structural breakpoint at 720px: gutters tighten to 32px, butt
 ## Using this file in other tools
 
 The front matter follows the open DESIGN.md format, so other tools can read it directly. For example, `npx @google/design.md export --format css-tailwind DESIGN.md` emits Tailwind v4 theme CSS and `--format dtcg` emits W3C design tokens. In this repo, `tokens/tokens.json` and `docs/agent-usage.md` remain the richer source for CSS variables and theme overrides.
+
+## Agent prompt guide
+
+Quick reference, generated from the tokens. Use the CSS variable in code; the value is here so you can judge contrast and look.
+
+<!-- design-md:roles:start (generated by scripts/build-design-md.mjs) -->
+| Role | CSS variable | Graphite value | Use |
+|---|---|---|---|
+| canvas | `var(--ds-color-bg)` | `#0d0e0d` | page ground |
+| surface | `var(--ds-color-surface)` | `#1b1c19` | panels |
+| surface-raised | `var(--ds-color-surface-2)` | `#272823` | elevated panels, raised steps |
+| text | `var(--ds-color-text)` | `#f0ede3` | main reading text |
+| text-muted | `var(--ds-color-muted)` | `#b0afa7` | secondary copy |
+| text-soft | `var(--ds-color-soft)` | `#7a7974` | disabled and decoration only |
+| primary | `var(--ds-color-accent)` | `#dc6948` | the one accent: actions, active state, focus, eyebrows |
+| on-primary | `var(--ds-color-accent-ink)` | `#160b08` | text on a solid primary fill |
+| secondary | `var(--ds-color-accent-2)` | `#6fa697` | rare counterpoint |
+| rule | `var(--ds-color-rule)` | `#f0ede329` | hairlines |
+| rule-strong | `var(--ds-color-rule-strong)` | `#f0ede34d` | stronger dividers and button borders |
+| rule-accent | `var(--ds-color-rule-accent)` | `#dc694880` | accent hairlines and focus tint |
+<!-- design-md:roles:end -->
+
+Ready-to-use prompts. Paste one, then add the page or component you want.
+
+- "Build this with the Aigent design system. Read DESIGN.md first. Use only `var(--ds-*)` tokens and the `.ds-*` primitives from `tokens/system.css`, set `data-theme` on the root, and keep one solid primary button per view."
+- "Restyle this page to the paper theme. Change only `data-theme`; do not edit component CSS. Check that body text stays readable and that on-primary text sits on primary buttons."
+- "Make a new theme called `<name>` from this brand color `<rgb>`. Override the six `-rgb` channel tokens and `--ds-color-accent-ink` in a `[data-theme]` block, add it to `tokens/system.css`, then run `npm run tokens` and `npm run design-md`."
+- "Review this page against DESIGN.md. List every hardcoded color, radius, space or font, every extra accent, and every border plus shadow on one surface, then fix them with tokens."
 
 ## Direction and process
 
