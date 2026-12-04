@@ -1,10 +1,277 @@
-# Design System
+---
+version: alpha
+name: Aigent Design System
+description: >-
+  Neutral-core design tokens with an included Aigent preset. Color roles come from six channel tokens
+  (--ds-*-rgb), so one change recolors everything. Display type is a condensed grotesk, body is a
+  readable workhorse sans, mono is only for status and instrumentation. Default theme is graphite
+  (matte near-black with a coral accent); aigent, ember, cobalt and paper are named alternates.
+  Every value here is generated from tokens/system.css; use the CSS variables (var(--ds-*)) in code.
+colors:
+  primary: "#dc6948"
+  on-primary: "#160b08"
+  secondary: "#6fa697"
+  canvas: "#0d0e0d"
+  surface: "#1b1c19"
+  surface-raised: "#272823"
+  text: "#f0ede3"
+  text-muted: "#b0afa7"
+  text-soft: "#7a7974"
+  rule: "#f0ede329"
+  rule-strong: "#f0ede34d"
+  rule-accent: "#dc694880"
+typography:
+  display:
+    fontFamily: "Archivo Narrow, Arial Narrow, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 121.6px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.02em
+  lead:
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 21.12px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0em
+  body:
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0em
+  body-sm:
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 13.76px
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: 0em
+  button:
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 15.04px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: 0em
+  label-mono:
+    fontFamily: "Martian Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    fontSize: 11.52px
+    fontWeight: 650
+    lineHeight: 1.35
+    letterSpacing: 0.12em
+rounded:
+  xs: 3px
+  sm: 6px
+  control: 7px
+  md: 10px
+  lg: 16px
+  full: 999px
+spacing:
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  xxl: 48px
+  section: 80px
+  container: 1180px
+components:
+  button:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    height: "48px"
+    padding: "0 24px"
+  button-solid:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    height: "48px"
+    padding: "0 24px"
+  button-quiet:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-muted}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    height: "48px"
+  panel:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "24px"
+  panel-raised:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "24px"
+  eyebrow:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.primary}"
+    typography: "{typography.label-mono}"
+  divider:
+    backgroundColor: "{colors.rule}"
+    height: "1px"
+  divider-strong:
+    backgroundColor: "{colors.rule-strong}"
+    height: "1px"
+  divider-accent:
+    backgroundColor: "{colors.rule-accent}"
+    height: "1px"
+  rule-row:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.text-muted}"
+    typography: "{typography.body}"
+    padding: "22px"
+---
 
-This file records durable visual, media, interaction, design-intelligence, and inspiration-synthesis decisions. Product truth lives in `PRODUCT.md`. Route-specific exceptions belong with the page or interface.
+# Aigent Design System
 
-## 1. Two visual layers
+This file is the visual contract for the Aigent design system, written for coding agents. The block at the top is machine-readable (typed tokens, generated from `tokens/system.css`). The sections below say how to use them. Product truth lives in `PRODUCT.md`. If your project already has its own `DESIGN.md`, brand docs or rendered visual authority, that wins over this file; this one never replaces it.
 
-### Neutral core
+To build a page from this file: read the tokens, write CSS that uses `var(--ds-*)` instead of the hex values, and pick the theme with `data-theme` on the root element. Hex values below exist so you can reason about contrast and look. Do not paste them into code.
+
+## Overview
+
+The system has two layers. The neutral core is a set of semantic roles (canvas, surface, text, primary, secondary), a few type roles, restrained spacing and radius scales, and small accessible primitives (`.ds-button`, `.ds-panel`, `.ds-eyebrow`, `.ds-rule-list`). It demonstrates craft without becoming a house style. The Aigent preset (`data-theme="aigent"`) is an included theme with a specific identity: an editorial command center at night, mixing a late-night operations room, an independent technology publication, and a cinematic control deck.
+
+The default theme is graphite: a matte, near-black, slightly green ground with warm cream text and one coral accent. It should feel calm, precise and a little cinematic, never glossy or playful.
+
+Pick the surface mode before styling: Persuade (visitor decides), Operate (visitor completes a task), Read (visitor understands material) or Experience (the artifact leads). Operate surfaces use one type family, fixed type roles and quick, quiet motion. Persuade and Experience surfaces may use a more expressive display voice when the world earns it.
+
+## Colors
+
+Colors are roles, not brand names. Six channel tokens drive everything (`--ds-bg-rgb`, `--ds-surface-rgb`, `--ds-surface-2-rgb`, `--ds-text-rgb`, `--ds-accent-rgb`, plus `--ds-accent-2-rgb`). To recolor a project, change the channels, then set `--ds-color-accent-ink` so text on a solid accent stays readable.
+
+- **canvas** is the page ground. Never flat `#000`; it is always slightly tinted.
+- **surface** and **surface-raised** are panels and elevated panels. They step up from the canvas in small increments.
+- **text** is the main reading color. **text-muted** (72% of text) is for secondary copy. **text-soft** (48%) is for disabled states and decoration only. On graphite it measures 4.43:1 against canvas, just under WCAG AA, so never use it for text a visitor must read.
+- **primary** is the single accent: calls to action, active state, focus rings, eyebrows. **on-primary** is the text color to put on a solid primary fill.
+- **secondary** is a counterpoint used sparingly for warmth, caution or an editorial second voice. It never competes with primary on the same control.
+- **rule**, **rule-strong** and **rule-accent** are hairlines (text at 16% and 30%, accent at 50%). Use rules and spacing before reaching for another box.
+
+Glow belongs to emitted light or active instrumentation. Do not use it as decoration.
+
+### Themes
+
+Every theme overrides the same channel tokens, so components never change. Only `data-theme` changes.
+
+<!-- design-md:themes:start (generated by scripts/build-design-md.mjs) -->
+| Theme | Mode | canvas | surface | text | primary | secondary | on-primary |
+|---|---|---|---|---|---|---|---|
+| graphite (default) | dark | `#0d0e0d` | `#1b1c19` | `#f0ede3` | `#dc6948` | `#6fa697` | `#160b08` |
+| aigent | dark | `#030807` | `#081411` | `#f5f2ea` | `#65f4df` | `#f0b04d` | `#04100e` |
+| ember | dark | `#130a07` | `#2b150e` | `#fff3e2` | `#ff7745` | `#f4cb74` | `#1c0803` |
+| cobalt | dark | `#060c1c` | `#101d3a` | `#edf3ff` | `#59a1ff` | `#b5ed63` | `#050d1e` |
+| paper | light | `#f2eee4` | `#fcf9f0` | `#1e1f1f` | `#a7353d` | `#1f6267` | `#ffffff` |
+<!-- design-md:themes:end -->
+
+The Aigent preset ties cyan (primary) to a green-black ground with amber as the counterpoint. Do not use the Aigent preset as the default for an unrelated product; use graphite or a theme you define from the project's own brand.
+
+## Typography
+
+Three families, three jobs:
+
+- **Display** (`--ds-font-display`, Archivo Narrow with Arial Narrow fallback): a condensed grotesk for identity and scale. Used for the hero, chapter openers and large numbers.
+- **Body** (`--ds-font-body`, Public Sans): a readable workhorse for everything else.
+- **Mono** (`--ds-font-mono`, Martian Mono): status, measurements, labels, code and instrumentation only. Uppercase with 0.12em tracking (`label-mono`, used by `.ds-eyebrow`).
+
+Rules an agent should follow:
+
+- Use the fewest roles that make the hierarchy unmistakable: display, body, lead, label. A new surface rarely needs more.
+- `display` is fluid in CSS (`--ds-size-title` is `clamp(3.2rem, 8vw, 7.6rem)`); the token above records the maximum. Use the CSS variable, not the pixel value.
+- Keep tracking no tighter than `-0.04em`. Keep prose to 45 to 75 characters per line (`--ds-reading-measure` is 70ch).
+- Serif contrast is a deliberate choice, never an automatic premium move.
+- Stress-test long headings, 200% zoom, narrow containers, missing weights and fallback fonts before calling type done.
+
+## Layout
+
+- Content width is `--ds-container` (1180px) with 44px side gutters on desktop, 32px under 720px (`.ds-container`).
+- Spacing is a seven-step scale (`--ds-space-1` to `--ds-space-7`, 8px to 80px). The token names above map in order: xs, sm, md, lg, xl, xxl, section.
+- Use proximity and rules before containers. Reach for a card only when content is a set of bounded peers.
+- Negative space is structural. One focal point leads each chapter or work region.
+- The first viewport is the identity, the offer, the artifact or the task. It is never a generic hero with a stock image.
+- Visual order, DOM order and keyboard order must agree.
+
+## Elevation & Depth
+
+Matte surfaces and crisp rules are the base. Depth comes from the surface step (canvas, surface, surface-raised), not from stacked shadows.
+
+- `--ds-shadow-raised` is for `data-material="raised"` panels. A raised panel drops its border; it does not use both a border and a shadow to announce the same elevation.
+- `--ds-shadow-accent` is a soft accent glow for hover on interactive controls.
+- Glass (`data-material="glass"`, 22px blur) is reserved for controls or content sitting over valuable moving media. Not a default panel style.
+
+## Shapes
+
+Radius is small and consistent: `xs` 3px, `sm` 6px, `control` 7px (buttons, inputs), `md` 10px (panels), `lg` 16px, `full` for pills. Pills are compact controls (the theme picker) or an intentional brand action, not the default container. Do not mix several radii inside one component.
+
+## Motion
+
+Motion acknowledges an action, explains a state or spatial change, directs attention to a meaningful moment, or embodies the chosen world. A generic fade-and-rise is not a motion idea.
+
+- 100 to 150ms for immediate feedback (buttons use 160ms), 150 to 300ms for routine state changes, 300 to 500ms for layout or view transitions, 500 to 900ms only for an authored focal sequence (scroll reveals use 680ms with `cubic-bezier(0.16, 1, 0.3, 1)`; the tokens are `--ds-duration-fast`, `--ds-duration-reveal`, `--ds-ease-out`).
+- Exit faster than entrance. No bounce or elastic curves by reflex.
+- Animate `transform` and `opacity`. Pause loops that are offscreen or hidden.
+- `prefers-reduced-motion` collapses durations and shows `data-reveal` content. Do not fight it; hierarchy and state must survive without motion.
+
+## Components
+
+Use the primitives in `tokens/system.css` before inventing anything. They are styled only from tokens.
+
+- **button** (`.ds-button`): 48px tall, 7px radius, transparent with a strong rule border. Hover lifts 2px and picks up the accent border and glow. `data-variant="solid"` fills with primary and `on-primary` text; on hover it inverts to text on canvas. `data-variant="quiet"` is a muted text button. One solid button per view.
+- **panel** (`.ds-panel`): hairline border, 10px radius, surface at 90%. `data-material="raised"` or `"glass"` change the material.
+- **eyebrow / status** (`.ds-eyebrow`, `.ds-status`): primary-colored mono label above a heading or beside a state.
+- **rule list** (`.ds-rule-list`, `.ds-rule-row`): label and text on one hairline row. Collapses to one column under 720px. Prefer it to a grid of cards for specs and rules.
+- **skip link** and **theme picker** (`.ds-skip-link`, `.ds-theme-picker`): include the skip link on every page. Focus uses a 3px primary outline with 4px offset.
+
+Standard interaction (menus, dialogs, tabs, comboboxes) should come from a mature accessible headless library, restyled into these tokens. Do not combine two libraries' default skins.
+
+Every interactive component needs default, hover, focus-visible, active, disabled, loading, empty, error and success states where they apply. The tokens above describe default and variants; the other states reuse the same tokens.
+
+## Do's and Don'ts
+
+Do
+
+- use `var(--ds-*)` for every color, space, radius, type size and font
+- change `data-theme` or the channel tokens to theme; leave component CSS alone
+- put one primary action in each view
+- keep body text at `text` or `text-muted` on `canvas` or `surface` (both pass WCAG AA)
+- run `npm run resolve` and `npm run taste` before calling a page done, and look at the rendered result
+
+Don't
+
+- hardcode hex values, pixel radii or font names from this file
+- use `text-soft` for reading text
+- use the Aigent preset as the default for an unrelated brand, or copy its copy, logos or section order
+- add a fourth surface tone, a second accent, or a gradient to make something feel premium
+- put a border and a shadow on the same surface
+- stack cards inside cards, or wrap everything in pills
+- animate on page load just to have motion
+
+## Responsive behavior
+
+The system has one structural breakpoint at 720px: gutters tighten to 32px, buttons keep a 48px hit area, and rule rows collapse to a single column. Past that, layouts should change structure, not just shrink. Check 360px, 768px, 1280px and 200% text zoom. Touch targets stay at least 44px (the theme buttons are 44px, buttons are 48px).
+
+## Iteration guide
+
+1. Work on one component or one section at a time and say which token it uses.
+2. If a token you need is missing, add it to `tokens/system.css` first, run `npm run tokens`, then `npm run design-md`, then use it.
+3. Never edit the YAML front matter or the theme table by hand; `npm run design-md` rewrites them and `npm run check` fails if they are stale.
+4. When a render looks generic, change composition or type before adding color or effects.
+5. Validate the file itself with `npx @google/design.md lint DESIGN.md`.
+
+## Using this file in other tools
+
+The front matter follows the open DESIGN.md format, so other tools can read it directly. For example, `npx @google/design.md export --format css-tailwind DESIGN.md` emits Tailwind v4 theme CSS and `--format dtcg` emits W3C design tokens. In this repo, `tokens/tokens.json` and `docs/agent-usage.md` remain the richer source for CSS variables and theme overrides.
+
+## Direction and process
+
+The sections below are the Aigent design-intelligence rules that sit behind the tokens: how to choose a direction before styling, how to use references without copying them, how to treat media and motion, and the quality floor a page must clear. This file records durable visual, media, interaction, design-intelligence, and inspiration-synthesis decisions. Product truth lives in `PRODUCT.md`. Route-specific exceptions belong with the page or interface.
+
+### 1. Two visual layers
+
+#### Neutral core
 
 The public `ds-*` API provides semantic roles, not a finished identity:
 
@@ -16,17 +283,17 @@ The public `ds-*` API provides semantic roles, not a finished identity:
 
 The neutral starter demonstrates craft without becoming a second house style.
 
-### The Aigent preset
+#### The Aigent preset
 
 The Aigent identity remains an included theme and compatibility layer. It is an established world, not the default answer for outside projects.
 
-## 2. The Aigent visual world
+### 2. The Aigent visual world
 
 **Creative north star:** an editorial command center at night.
 
 It combines a late-night operations room, an independent technology publication, and a cinematic control deck.
 
-### Color
+#### Color
 
 - Green-black ground, never flat neutral black.
 - Warm cream text.
@@ -34,7 +301,7 @@ It combines a late-night operations room, an independent technology publication,
 - Amber adds warmth, caution, or editorial counterpoint.
 - Glow belongs to emitted light or active instrumentation.
 
-### Typography
+#### Typography
 
 - Condensed or tightly composed grotesk display type carries identity and scale.
 - Body uses a readable workhorse sans.
@@ -42,7 +309,7 @@ It combines a late-night operations room, an independent technology publication,
 - Serif contrast is deliberate, never an automatic premium move.
 - Tracking does not go tighter than `-0.04em`.
 
-### Composition
+#### Composition
 
 - The first viewport is the identity, offer, artifact, or task.
 - One focal point leads each chapter or work region.
@@ -51,14 +318,14 @@ It combines a late-night operations room, an independent technology publication,
 - Utility surfaces use rules, lists, and direct labels before cards.
 - Negative space is structural.
 
-### Material
+#### Material
 
 - Matte dark surfaces and crisp rules are the base.
 - Glass is reserved for controls or content over valuable moving media.
 - Border and shadow do not both announce the same elevation.
 - Pills are compact controls or intentional brand actions, not the default container.
 
-### Motion
+#### Motion
 
 - One continuous authored idea carries a marketing or experience surface.
 - On `theaigent.xyz`, the idea is descent through a cinematic system.
@@ -66,7 +333,7 @@ It combines a late-night operations room, an independent technology publication,
 - Product UI uses fast motion for state and continuity, not page-load theater.
 - Reduced motion preserves hierarchy, state, and access.
 
-## 3. Design intelligence before layout code
+### 3. Design intelligence before layout code
 
 A new surface begins with a product brief and an inspectable plan.
 
@@ -88,7 +355,7 @@ The planner must resolve:
 
 The recommended direction is not the only option. Every plan also includes a seeded exploration and a conventional fallback. Product truth and user authority can override the plan.
 
-### Layout assessment
+#### Layout assessment
 
 Before moving boxes, identify:
 
@@ -102,7 +369,7 @@ Before moving boxes, identify:
 
 Use proximity before another container. Use cards only when the content is truly a set of bounded peers.
 
-### Typography assessment
+#### Typography assessment
 
 Typography is a role system:
 
@@ -117,11 +384,11 @@ Use the fewest families and roles that make hierarchy unmistakable. Keep prose n
 
 Operate surfaces usually prefer one stable family and a fixed scale. Persuade and Experience surfaces may use a more expressive display voice when the world earns it.
 
-## 4. Inspiration before synthesis
+### 4. Inspiration before synthesis
 
 A reference is evidence, not an implementation specification.
 
-### Capture
+#### Capture
 
 Prefer a live URL when it is public and authorized because it can reveal:
 
@@ -139,7 +406,7 @@ A screenshot cannot prove hidden states, breakpoints, exact fonts, DOM order, ac
 
 Store local captures under `.aigent/inspiration`. Do not commit third-party screenshots, authenticated pages, private records, extracted source copy, or downloaded source packages.
 
-### Normalize
+#### Normalize
 
 Every reference becomes Design DNA across six dimensions:
 
@@ -154,7 +421,7 @@ media
 
 Keep deterministic measurements separate from interpretation. Preserve source identity, capture date, evidence paths, confidence, and a copy fingerprint rather than copied content.
 
-### Synthesize
+#### Synthesize
 
 Whole-surface work uses at least three references. No source controls more than two dimensions.
 
@@ -179,7 +446,7 @@ The result must replace:
 
 The target must make sense without knowing the references.
 
-### Influence ledger
+#### Influence ledger
 
 Every reference-driven project records:
 
@@ -191,7 +458,7 @@ Every reference-driven project records:
 
 The ledger is a design and governance record, not a claim of legal clearance.
 
-### Originality review
+#### Originality review
 
 After implementation, compare target Design DNA against every reference. Review:
 
@@ -206,7 +473,7 @@ After implementation, compare target Design DNA against every reference. Review:
 
 Similarity scores are review heuristics, not legal conclusions. Rights-sensitive work still requires appropriate human and legal review.
 
-## 5. Media is part of the direction
+### 5. Media is part of the direction
 
 A cinematic page needs one dominant asset system, not a collection of effects.
 
@@ -225,7 +492,7 @@ Define:
 - reduced-motion state
 - loading and failure state
 
-### Medium ladder
+#### Medium ladder
 
 Use the lightest route that carries the idea:
 
@@ -240,11 +507,11 @@ Use the lightest route that carries the idea:
 
 Offline Blender or Remotion rendering is often preferable to live 3D when the camera is fixed and art direction matters more than manipulation.
 
-### Asset coherence
+#### Asset coherence
 
 A page usually needs one environment, camera language, material family, grade, and transition logic. Random stock clips, floating objects, and unrelated overlays destroy the world.
 
-## 6. Surface modes
+### 6. Surface modes
 
 - **Persuade** — the visitor decides and acts.
 - **Operate** — the visitor completes a task.
@@ -253,7 +520,7 @@ A page usually needs one environment, camera language, material family, grade, a
 
 A homepage can be Persuade while its dashboard is Operate. A resource directory is Operate + Read. A cinematic sales deck is Persuade + Experience with controlled navigation.
 
-### Operate rules
+#### Operate rules
 
 - familiar interaction is a feature
 - one type family is often right
@@ -264,7 +531,7 @@ A homepage can be Persuade while its dashboard is Operate. A resource directory 
 - no decorative page-load sequence
 - overlays must escape clipping containers
 
-## 7. Component-source discipline
+### 7. Component-source discipline
 
 Use mature accessible primitives for standard interaction before inventing replacements.
 
@@ -278,7 +545,7 @@ Use mature accessible primitives for standard interaction before inventing repla
 
 The product-specific value comes from composition, content, media, interaction, and finish—not another custom button implementation.
 
-## 8. Motion thesis
+### 8. Motion thesis
 
 Before implementation, state:
 
@@ -298,7 +565,7 @@ Typical timing:
 
 Exit faster than entrance. Avoid bounce and elastic curves by reflex. Pause nonessential loops offscreen and hidden.
 
-## 9. Direction before styling
+### 9. Direction before styling
 
 Before building:
 
@@ -318,7 +585,7 @@ Before building:
 
 Use `docs/project-context.md`, Design Forensics, the reference matrix, and the design planner.
 
-## 10. Production quality floor
+### 10. Production quality floor
 
 A result is not ready until:
 
@@ -347,7 +614,7 @@ A result is not ready until:
 
 Mechanical checks are a floor. Human review decides product clarity, specificity, composition, typography, motion/media, originality, and final coherence.
 
-## 11. Resolve before completion
+### 11. Resolve before completion
 
 The final loop is:
 
@@ -361,7 +628,7 @@ Repair one coherent root-cause group at a time. Fix shared primitives before ins
 
 Mechanical passage requires the configured score, error, and warning limits. Completion still requires explicit review of product clarity, specificity, composition, typography, motion/media, originality, and finish.
 
-## 12. See the rendered result
+### 12. See the rendered result
 
 Aigent Vision must open both original and annotated desktop, tablet, mobile, and reduced-motion captures. The numbered overlay is evidence, not decoration: every visual finding should point to `E###` elements when the issue has an identifiable rendered owner.
 
@@ -369,6 +636,6 @@ Review product clarity, hierarchy, composition, typography, color/material, moti
 
 A valid finding states the visible relationship, evidence, priority, repair, confidence, and preservation contract. Merge mechanical and visual findings, then repair the highest shared cause. Completion requires no open P0/P1 visual finding and a final verdict of `pass` or `pass-with-notes`.
 
-## 13. Reuse
+### 13. Reuse
 
 Extract only after the same intent appears in multiple real surfaces. Reuse existing tokens, modules, patterns, registry items, recipes, and skills before adding another layer. Keep inspiration evidence local unless the source and redistribution rights are explicitly clear.

@@ -2,6 +2,10 @@
 
 The tokens live in `tokens/system.css`. The same list is in `tokens/tokens.json`, so you can read it as data instead of parsing CSS. Run `npm run tokens` after you change `system.css`, and `npm run check` (which CI runs) fails if the file is stale.
 
+## Start with DESIGN.md
+
+`DESIGN.md` at the repo root is the visual contract in the open DESIGN.md format: typed tokens in YAML front matter (colors, typography, rounded, spacing, components), a table of every theme, and prose on when and how to use them. It is generated from `tokens/system.css`, so it cannot drift. Read it first, then write code against the `var(--ds-*)` variables, not the hex values. After you change `system.css`, run `npm run tokens` then `npm run design-md`. Check the file with `npx @google/design.md lint DESIGN.md`, or export it with `npx @google/design.md export --format css-tailwind DESIGN.md`.
+
 ## Rules
 
 1. Use `var(--ds-*)` for color, spacing, radius, type size and fonts. Don't hardcode values.
@@ -24,5 +28,8 @@ Each entry in `tokens.json` has a `name`, a `value` and a `group` (color, color-
 ```
 
 ## Credit
+
+The DESIGN.md format comes from [google-labs-code/design.md](https://github.com/google-labs-code/design.md) and the collection in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT). Our generator and text are our own.
+
 
 Putting a machine-readable manifest next to the human docs, and writing down short "how to use this" rules for agents, is a pattern we liked in [meta/astryx](https://github.com/meta/astryx) (MIT). We wrote our own generator and text. No Astryx code or docs were copied.

@@ -140,6 +140,8 @@ Use Aigent to help me redesign this site.
 
 `install` writes vendor-owned skill files under `.claude/skills/aigent-design/` and `.claude/skills/aigent-business-sites/`, and records their hashes in `.aigent/install.json`. It does **not** replace root `PRODUCT.md`, `DESIGN.md`, brand docs, application source, or package configuration.
 
+The repo's own [`DESIGN.md`](DESIGN.md) is written in the open DESIGN.md format, so a coding agent can read the tokens, themes and components straight from it. `npm run design-md` regenerates it from `tokens/system.css`.
+
 `init` creates `.aigent/project-context.md` only when you want an Aigent-specific project brief. Existing project authority remains authoritative.
 
 `setup-browser` installs Chromium for browser-backed capture and QA.
