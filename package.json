@@ -29,6 +29,8 @@
     "check": "node scripts/check.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
+    "design-md": "node scripts/build-tokens.mjs && node scripts/build-design-md.mjs",
+    "design-md:check": "node scripts/build-design-md.mjs --check",
     "smoke": "node scripts/smoke.mjs",
     "inspiration:smoke": "node scripts/inspiration-smoke.mjs",
     "capture": "node scripts/capture.mjs",

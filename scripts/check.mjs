@@ -15,6 +15,7 @@ import { checkEvals } from "./check-evals.mjs";
 import { VISUAL_DIMENSIONS } from "../vision/lib/common.mjs";
 
 execFileSync(process.execPath, [fileURLToPath(new URL("./build-tokens.mjs", import.meta.url)), "--check"], { stdio: "inherit" });
+execFileSync(process.execPath, [fileURLToPath(new URL("./build-design-md.mjs", import.meta.url)), "--check"], { stdio: "inherit" });
 
 const file = (relativePath) => path.join(process.cwd(), relativePath);
 const required = [

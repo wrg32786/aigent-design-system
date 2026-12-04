@@ -79,3 +79,7 @@ Recheck the GSAP and Remotion terms before distribution; both can change.
 ## Astryx
 
 [meta/astryx](https://github.com/meta/astryx) (MIT): inspiration only for the machine-readable token manifest and the agent usage guide. No code or docs were copied.
+
+## awesome-design-md and design.md
+
+[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) and [google-labs-code/design.md](https://github.com/google-labs-code/design.md) (Apache-2.0): the `DESIGN.md` file format (typed token front matter plus ordered prose sections) and its section order. `scripts/build-design-md.mjs` and the `DESIGN.md` text are our own; no code or prose was copied.

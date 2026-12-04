@@ -44,6 +44,7 @@ Add [`skills/aigent-design/reference/craft-floor.md`](skills/aigent-design/refer
 - [`docs/design-principles.md`](docs/design-principles.md), [`docs/3d-scroll-playbook.md`](docs/3d-scroll-playbook.md), [`docs/cinematic-scroll-deck-playbook.md`](docs/cinematic-scroll-deck-playbook.md), [`docs/mobile-qa-checklist.md`](docs/mobile-qa-checklist.md)
 - [`skills/README.md`](skills/README.md) lists the specialist skills (inspiration, quality, creative production). Most users never need them directly.
 - [`tokens/system.css`](tokens/system.css) neutral `ds-*` tokens and primitives, and [`templates/`](templates/) starter pages.
+- [`DESIGN.md`](DESIGN.md) is the neutral tokens and the Aigent preset in the open DESIGN.md format (typed tokens, themes, components, do's and don'ts). Read it when building UI from `tokens/system.css`; a target project's own `DESIGN.md` still outranks it.
 
 ## Ground rules
 
