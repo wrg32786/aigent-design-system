@@ -1,0 +1,122 @@
+[
+  {
+    "number": 1,
+    "name": "Minimalism",
+    "summary": "Vast empty space, one small element, almost nothing else. Calm wins.",
+    "prompt": "A minimalist poster of [subject], vast empty negative space, one small centered element, a palette of off-white, soft grey and a single muted accent color, thin clean sans-serif type, generous margins, no decoration, no shadows, flat and calm, lots of breathing room."
+  },
+  {
+    "number": 2,
+    "name": "Maximalism",
+    "summary": "Every inch filled. Layered patterns, clashing color, more is more.",
+    "prompt": "A maximalist poster of [subject], every inch filled, layered patterns, clashing bright colors, mixed textures, overlapping shapes, bold clashing typography in three different fonts, decorative borders, stickers and ornaments, dense, loud and joyful, more is more."
+  },
+  {
+    "number": 3,
+    "name": "Futuristic",
+    "summary": "Chrome, glass and neon lines on a dark ground. Clean high tech.",
+    "prompt": "A futuristic poster of [subject], sleek chrome and glossy white surfaces, glowing neon lines in cyan and magenta, smooth gradients, floating holographic panels, clean geometric shapes, a sense of speed and technology, dark background with bright light accents, ultra clean and high tech."
+  },
+  {
+    "number": 4,
+    "name": "Vector Art",
+    "summary": "Flat shapes, bold solid color, crisp edges. Zero gradients, zero texture.",
+    "prompt": "A flat vector illustration of [subject], bold solid colors with no gradients, clean geometric shapes, thick outlines, simple flat shadows, a limited palette of five colors, crisp edges, modern flat illustration style, no texture, no photorealism."
+  },
+  {
+    "number": 5,
+    "name": "Collage Art",
+    "summary": "Torn paper, cut-out photos, tape and grain. Handmade scrapbook energy.",
+    "prompt": "A collage art poster of [subject], torn paper edges, cut-out photographs layered over each other, mixed textures of paper, fabric and print, overlapping fragments at odd angles, a handmade scrapbook feel, muted vintage colors with one bright accent, visible tape and paper grain."
+  },
+  {
+    "number": 6,
+    "name": "Retro",
+    "summary": "1970s warmth. Burnt orange, mustard, sunbursts and grainy print fade.",
+    "prompt": "A retro 1970s poster of [subject], warm earthy palette of burnt orange, mustard yellow and avocado green, rounded groovy typography, grainy film texture, soft vignette, sunburst and curved stripe motifs, faded vintage print look, nostalgic and warm."
+  },
+  {
+    "number": 7,
+    "name": "Cyberpunk",
+    "summary": "Rain, neon and chrome. Pink and cyan glow on wet black streets.",
+    "prompt": "A cyberpunk poster of [subject], dark rainy neon city background, glowing pink and cyan neon signs, chrome and black leather textures, Japanese characters as decoration, rain reflections on wet streets, high contrast, moody and electric, cinematic lighting."
+  },
+  {
+    "number": 8,
+    "name": "Pop Art",
+    "summary": "Comic-book loud. Thick outlines, halftone dots, primary colors at full volume.",
+    "prompt": "A pop art poster of [subject], bold comic-book style, thick black outlines, bright flat colors in red, yellow and blue, halftone dot patterns, Ben-Day dots shading, speech-bubble energy, high contrast, loud and graphic, Andy Warhol inspired."
+  },
+  {
+    "number": 9,
+    "name": "Glassmorphism",
+    "summary": "Frosted glass panels floating over a soft gradient. Light, airy, modern UI.",
+    "prompt": "A glassmorphism design of [subject], frosted glass panels floating over a soft colorful gradient background, translucent layers with blur, subtle white borders, soft shadows, rounded corners, light and airy, modern UI aesthetic, gentle depth."
+  },
+  {
+    "number": 10,
+    "name": "Clay Style",
+    "summary": "Soft matte clay, puffy rounded forms, pastel color. Cute and tactile.",
+    "prompt": "A 3D clay render of [subject], soft matte clay material, rounded puffy forms, soft pastel colors, gentle studio lighting, smooth surfaces with a slight handmade feel, cute and tactile, like a claymation figure, no sharp edges."
+  },
+  {
+    "number": 11,
+    "name": "Pixel Art",
+    "summary": "Chunky square pixels, a 16-color palette, pure 8-bit nostalgia.",
+    "prompt": "A pixel art illustration of [subject], crisp square pixels, limited 16-color retro palette, chunky low-resolution charm, 1980s video game aesthetic, dithered shading, black outline, nostalgic 8-bit feel."
+  },
+  {
+    "number": 12,
+    "name": "Editorial",
+    "summary": "Magazine cover discipline. One striking photo, oversized serif, a thin rule.",
+    "prompt": "An editorial magazine cover of [subject], bold oversized serif headline, clean grid layout, generous white space, one striking photograph, small refined body text, a thin rule line, high-fashion magazine feel, sophisticated and restrained."
+  },
+  {
+    "number": 13,
+    "name": "Y2K",
+    "summary": "Chrome, bubblegum pink and CD shimmer. Early 2000s tech, playful again.",
+    "prompt": "A Y2K poster of [subject], chrome and metallic silver, bubblegum pink and baby blue, bubbly rounded typography, glossy plastic textures, early 2000s tech aesthetic, starbursts and swooshes, CD-ROM shimmer, playful and futuristic-nostalgic."
+  },
+  {
+    "number": 14,
+    "name": "Swiss Design",
+    "summary": "Strict grid, Helvetica bold, black and white with one red accent. Rational and timeless.",
+    "prompt": "A Swiss design poster of [subject], strict grid layout, bold Helvetica typography, black, white and one red accent, asymmetric composition, lots of white space, geometric shapes, precise alignment, clean, rational and timeless."
+  },
+  {
+    "number": 15,
+    "name": "Surreal Design",
+    "summary": "Dream logic. Melting forms, floating objects, deep blue and warm gold.",
+    "prompt": "A surrealist poster of [subject], dreamlike impossible scene, floating objects, melting forms, unexpected scale, soft painterly light, a quiet uncanny mood, deep blue and warm gold palette, Salvador Dali inspired, strange but beautiful."
+  },
+  {
+    "number": 16,
+    "name": "Bohemian",
+    "summary": "Terracotta, ochre and sage. Sun and moon motifs, layered textiles, hand-drawn shapes.",
+    "prompt": "A bohemian poster of [subject], earthy warm palette of terracotta, ochre and sage, layered textiles and macrame textures, hand-drawn organic shapes, sun and moon motifs, free-flowing composition, a relaxed handmade feel, warm and earthy."
+  },
+  {
+    "number": 17,
+    "name": "Victorian Style",
+    "summary": "Ornate borders, filigree and flourishes. Burgundy and gold, 19th century formal.",
+    "prompt": "A Victorian poster of [subject], ornate decorative borders, intricate filigree and flourishes, deep burgundy and gold palette, elegant serif typography, antique engraving texture, formal and elaborate, vintage 19th century elegance."
+  },
+  {
+    "number": 18,
+    "name": "Graffiti",
+    "summary": "Spray paint on brick. Dripping letters, layered tags, raw street energy.",
+    "prompt": "A graffiti art poster of [subject], bold spray-paint lettering, dripping paint effects, bright clashing colors on a brick wall, urban street art energy, layered tags and throw-ups, raw and expressive, high energy."
+  },
+  {
+    "number": 19,
+    "name": "Aurora",
+    "summary": "Ribbons of green and teal light over a dark sky. Calm, glowing, magical.",
+    "prompt": "An aurora poster of [subject], flowing ribbons of green, teal and violet light across a dark night sky, soft glowing gradients, stars, a dreamy ethereal glow, smooth flowing forms, calm and magical, northern lights inspired."
+  },
+  {
+    "number": 20,
+    "name": "Handwritten",
+    "summary": "Brush lettering and ink strokes on paper. Imperfect, personal, human.",
+    "prompt": "A handwritten-style poster of [subject], loose expressive brush lettering, ink strokes and marker lines, paper texture background, imperfect hand-drawn shapes, a personal notebook feel, black ink with one warm accent color, casual and human."
+  }
+]

@@ -28,6 +28,8 @@
         {"path":"skills/aigent-design/reference/publish.md","type":"registry:file","target":"~/.claude/skills/aigent-design/reference/publish.md"},
         {"path":"skills/aigent-design/reference/scroll.md","type":"registry:file","target":"~/.claude/skills/aigent-design/reference/scroll.md"},
         {"path":"skills/aigent-design/reference/copy.md","type":"registry:file","target":"~/.claude/skills/aigent-design/reference/copy.md"},
+        {"path":"skills/aigent-design/reference/styles.md","type":"registry:file","target":"~/.claude/skills/aigent-design/reference/styles.md"},
+        {"path":"skills/aigent-design/reference/styles.json","type":"registry:file","target":"~/.claude/skills/aigent-design/reference/styles.json"},
         {"path":"skills/aigent-design/reference/gates.md","type":"registry:file","target":"~/.claude/skills/aigent-design/reference/gates.md"},
         {"path":"skills/aigent-design/NOTICE.md","type":"registry:file","target":"~/.claude/skills/aigent-design/NOTICE.md"},
         {"path":"skills/aigent-design/visual-exemplars/index.json","type":"registry:file","target":"~/.claude/skills/aigent-design/visual-exemplars/index.json"},
