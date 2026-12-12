@@ -68,8 +68,10 @@ A variable face's width axis is a layout control. Request the axis in the font U
 The AIgent font pairings page gives its members one file, `aigent-font-pairs.json`. When that file is in the project folder and the user names a pair ("use font pairing 27"):
 
 - Read the file and take the entry in `pairs` with that `number`. Never ask the user to copy font names from a web page.
-- Set headings and display lines in the `headline` font and everything else in the `body` font. For each one, the family to load and to set is `load_as`.
-- `font` is the name the pair is known by. It is not always a family you can load ("Alfa Slab" loads as "Alfa Slab One"). Where it ends in a weight or a style ("Inter Black", "Poppins Light", "Instrument Serif Italic"), set that weight or style on the `load_as` family.
+- A pair is one card: its `loud` and `quiet` fonts share one title. Set titles the way the card does. `split` lists the words of the card's `phrase`, each with the font it takes (`loud` or `quiet`): the loud font goes on the stressed words and the quiet font on the rest.
+- Load each font as its `load_as` family at its `weight` and `style`, which is how the card draws it. In a Google Fonts css2 link, `style` "normal" is `ital` 0 and "italic" is `ital` 1: `family=Playfair+Display:ital,wght@0,700`, `family=DM+Sans:ital,wght@1,500`.
+- `font` is the name the pair is known by. It is not always a family you can load ("Alfa Slab" loads as "Alfa Slab One"), and a weight or style in its name is not what to load: read `weight` and `style`.
+- Each font's `use` is `"display"` (titles only) or `["display", "text"]`. Set running text, labels and controls only in a font whose `use` includes `"text"`, at weight 400, not italic, requested in the same link (`family=Hanken+Grotesk:ital,wght@0,400;0,700`). Never set running text in a `"display"` font, even when it is the quiet one. If neither font's `use` includes `"text"`, set running text in a plain text face and tell the user the pair has no text face of its own.
 - Where `stand_in` is true, `load_as` is a close free stand-in for `font`, which is not free. Build with the stand-in. Before publishing, tell the user which font it stands in for and what `licence_tag` says. Load `font` itself only when the user says they hold its license.
 - If the file is not in the project, say so and ask for it, or choose a pairing by the rule above. Never guess what a numbered pair holds.
 - A pair from the file still gets the type pass below.
