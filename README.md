@@ -64,6 +64,14 @@ path/to/aigent/SKILL.md before writing frontend code.
 
 **OpenCode:** copy the skill folders you need into `.opencode/skills/` (it also discovers `.claude/skills/` and `.agents/skills/`). Each skill `name` is lowercase kebab-case and matches its folder.
 
+**companion skills (recommended):** for exact UI values and reviews, add Jakub Krehel's MIT-licensed set next to Aigent:
+
+```bash
+npx skills add jakubkrehel/skills
+```
+
+Aigent sets the direction and the visual world; the `better-*` skills settle the details (type, motion, layout, color, accessibility, UI copy), and `better-interface`, `interface-review` and `viewport-audit` check the result. They are linked, not vendored (see `THIRD_PARTY.md`).
+
 the browser backed commands (Taste, Resolve, Vision) need Node and run through `npx` in every tool. `setup-browser` installs Chromium for them.
 
 ## Pick a direction
