@@ -37,6 +37,10 @@ No Impeccable command implementation, detector code, decision UI, source skill t
 
 `design-intelligence/component-sources.json` links to mature sources such as shadcn/ui, Radix Primitives, Base UI, Ark UI, Floating UI, Motion Primitives, Magic UI, TanStack Virtual, React Bits, and SmoothUI. They are not copied into this repository. Review the exact source, version, registry payload, and license before installation.
 
+## Companion skills
+
+`jakubkrehel/skills` (MIT, https://github.com/jakubkrehel/skills) is a recommended companion install named in `README.md` and `docs/source-stack-intake.md`. None of its files are copied into this repo.
+
 ## GitHub registry
 
 The root `registry.json` distributes only declared repository files. It does not silently install external registries. Inspect any item before applying it to a project.

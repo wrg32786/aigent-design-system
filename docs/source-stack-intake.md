@@ -7,6 +7,7 @@ This repository converts outside references into original, inspectable rules, ca
 - `pbakaus/impeccable` — product/design context, surface modes, structural layout assessment, role-based type, motion thesis, anti-references, and deterministic quality floors.
 - `anthropics/frontend-design` — practical frontend craft.
 - `leonxlnx/taste-skill` — explicit taste review.
+- `jakubkrehel/skills` (MIT) — exact-value craft skills for accessibility, color, layout, motion, typography, UI polish and interface copy, plus ranked reviews (`better-interface`, `interface-review`) and a phone-to-desktop width sweep (`viewport-audit`). Recommended companion install (`npx skills add jakubkrehel/skills`); linked, never vendored.
 - Awwwards references — composition, transition, material, and interaction inspiration, never a license to copy a site.
 
 The source of record for original AIgent design decisions is:
